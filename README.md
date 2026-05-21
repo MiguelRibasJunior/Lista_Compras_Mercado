@@ -20,21 +20,17 @@ Aplicativo de lista de compras desenvolvido em React Native com TypeScript. O ap
 ## Passos
 
 Clonar o repositório
-=
-git clone https://github.com/seu-usuario/lista-de-compras.git
-
+-git clone https://github.com/seu-usuario/lista-de-compras.git
 Entrar na pasta
-=
-cd lista-de-compras
 
 Instalar dependências
-npm install
+-npm install
 
 Instalar AsyncStorage
-npx expo install @react-native-async-storage/async-storage
+-npx expo install @react-native-async-storage/async-storage
 
 Rodar o projeto
-npx expo start ou npm start funcionam
+-npx expo start ou -npm start funcionam
 
 
 Depois é só escanear o QR Code com o Expo Go no celular e ser feliz.

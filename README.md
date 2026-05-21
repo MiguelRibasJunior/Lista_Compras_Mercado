@@ -20,9 +20,11 @@ Aplicativo de lista de compras desenvolvido em React Native com TypeScript. O ap
 ## Passos
 
 Clonar o repositório
+=
 git clone https://github.com/seu-usuario/lista-de-compras.git
 
 Entrar na pasta
+=
 cd lista-de-compras
 
 Instalar dependências

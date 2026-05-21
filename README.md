@@ -1,8 +1,8 @@
-## Descrição
+*Descrição*
 
 Aplicativo de lista de compras desenvolvido em React Native com TypeScript. O app permite adicionar itens com categoria, marcar como comprado, excluir itens e limpar toda a lista. Os dados ficam salvos localmente com AsyncStorage, mesmo fechando o app os itens continuam salvos.
 
-## Funcionalidades
+--Funcionalidades
 
 - Adicionar itens à lista
 - Escolher categoria do item (Geral, Fruta, Limpeza, Bebida, Laticinios, Outro)
@@ -11,13 +11,13 @@ Aplicativo de lista de compras desenvolvido em React Native com TypeScript. O ap
 - Limpar toda a lista
 - Contador de itens: total, pendentes e comprados
 
-## Como executar
+--Como executar
 
 - Node.js instalado
 - Expo CLI instalado
 - App Expo Go no celular ou web no navegador
 
-## Passos
+--Passos
 
 Clonar o repositório
 -git clone https://github.com/seu-usuario/lista-de-compras.git
@@ -29,7 +29,7 @@ Instalar dependências
 Instalar AsyncStorage
 -npx expo install @react-native-async-storage/async-storage
 
-Rodar o projeto
+--Rodar o projeto
 -npx expo start ou -npm start funcionam
 
 

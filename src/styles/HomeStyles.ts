@@ -56,6 +56,32 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         color: "#fff",
     },
+    categorySelector: {
+        width: "100%",
+        paddingHorizontal: 20,
+        paddingBottom: 16,
+    },
+    categoryChip: {
+        paddingHorizontal: 14,
+        paddingVertical: 7,
+        borderRadius: 20,
+        borderWidth: 1,
+        borderColor: "#ccc",
+        marginRight: 8,
+        backgroundColor: "#fff",
+    },
+    categoryChipSelected: {
+        backgroundColor: "#000",
+        borderColor: "#000",
+    },
+    categoryChipText: {
+        fontSize: 13,
+        color: "#666",
+    },
+    categoryChipTextSelected: {
+        color: "#fff",
+        fontWeight: "bold",
+    },
     summaryContainer: {
         flexDirection: "row",
         justifyContent: "space-between",
@@ -71,14 +97,8 @@ const styles = StyleSheet.create({
         backgroundColor: "#f5f5f5",
         borderRadius: 10,
         paddingHorizontal: 10,
-        fontSize: 16,
-        color: "#000",
         alignItems: "center",
         justifyContent: "center",
-    },
-    summaryText: {
-        fontSize: 16,
-        color: "#000",
     },
     summaryNumber: {
         fontSize: 16,
@@ -123,13 +143,10 @@ const styles = StyleSheet.create({
         paddingBottom: 40,
         flexGrow: 1,
     },
-    itemSeparator: {
-        height: 1,
-        backgroundColor: "#f5f5f5",
-    },
     listHeader: {
         flexDirection: "row",
         justifyContent: "space-between",
+        alignItems: "center",
         width: "100%",
         paddingHorizontal: 20,
         paddingTop: 20,
@@ -139,6 +156,11 @@ const styles = StyleSheet.create({
         fontSize: 27,
         fontWeight: "bold",
         color: "#000",
+    },
+    clearButtonText: {
+        fontSize: 13,
+        color: "#e00",
+        fontWeight: "bold",
     },
     taskCard: {
         flexDirection: "row",
@@ -173,6 +195,9 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         color: "#fff",
     },
+    taskTextContainer: {
+        flex: 1,
+    },
     taskText: {
         flex: 1,
         fontSize: 16,
@@ -181,6 +206,11 @@ const styles = StyleSheet.create({
     taskTextDone: {
         textDecorationLine: "line-through",
         color: "#000",
+    },
+    categoryText: {
+        fontSize: 12,
+        color: "#888",
+        marginTop: 2,
     },
     deleteButton: {
         width: 40,
@@ -195,9 +225,6 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
         color: "#fff",
     },
-
-
-
 });
 
 export default styles;

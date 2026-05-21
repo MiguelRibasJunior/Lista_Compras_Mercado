@@ -1,5 +1,4 @@
 import {
-    //SafeAreaView,
     StatusBar,
     View,
     Text,
@@ -8,30 +7,29 @@ import {
     FlatList,
     Alert,
     Keyboard,
-
-
+    ScrollView,
 } from "react-native";
 
 import styles from "../styles/HomeStyles";
 import { useMemo, useState, useEffect } from "react";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const TASKS_STORAGE_KEY = '@tot-list:tasks';
+const TASKS_STORAGE_KEY = '@lista-compras:tasks';
+
+const CATEGORIES = ["Geral", "Fruta", "Limpeza", "Bebida", "Laticinios", "Outro"];
 
 type Task = {
     id: string;
     title: string;
     done: boolean;
+    category: string;
 }
-
 
 export default function HomeScreen() {
 
-
     const [taskText, setTaskText] = useState<string>('')
     const [tasks, setTasks] = useState<Task[]>([]);
-
-
+    const [selectedCategory, setSelectedCategory] = useState<string>('Geral');
     const [isLoaded, setIsLoaded] = useState(false);
 
     useEffect(() => {
@@ -51,7 +49,7 @@ export default function HomeScreen() {
                 setTasks(JSON.parse(savedTasks));
             }
         } catch (error) {
-            Alert.alert('Erro', 'Não foi possível carregar as tarefas');
+            Alert.alert('Erro', 'Nao foi possivel carregar as tarefas');
         } finally {
             setIsLoaded(true);
         }
@@ -61,12 +59,9 @@ export default function HomeScreen() {
         try {
             await AsyncStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasksToSave));
         } catch (error) {
-            Alert.alert('Erro', 'Não foi possível salvar as tarefas');
+            Alert.alert('Erro', 'Nao foi possivel salvar as tarefas');
         }
     }
-
-
-
 
     const contagemPendentes = useMemo(
         () => tasks.filter((task) => !task.done).length,
@@ -86,6 +81,7 @@ export default function HomeScreen() {
             id: String(Date.now()),
             title: trimmedTask,
             done: false,
+            category: selectedCategory,
         };
 
         setTasks((currentTasks) => [newTask, ...currentTasks]);
@@ -98,9 +94,12 @@ export default function HomeScreen() {
             <View style={styles.taskCard}>
                 <TouchableOpacity style={styles.taskContent} onPress={() => toggleTask(item.id)}>
                     <View style={[styles.checkCircle, item.done && styles.checkCircleDone]}>
-                        {item.done && <Text style={styles.checkCircleIcon}>✓</Text>}
+                        {item.done && <Text style={styles.checkCircleIcon}>v</Text>}
                     </View>
-                    <Text style={[styles.taskText, item.done && styles.taskTextDone]}>{item.title}</Text>
+                    <View style={styles.taskTextContainer}>
+                        <Text style={[styles.taskText, item.done && styles.taskTextDone]}>{item.title}</Text>
+                        <Text style={styles.categoryText}>{item.category}</Text>
+                    </View>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.deleteButton} onPress={() => deleteTask(item.id)}>
                     <Text style={styles.deleteButtonText}>X</Text>
@@ -119,21 +118,23 @@ export default function HomeScreen() {
         setTasks((currentTasks) => currentTasks.filter((task) => task.id !== id));
     }
 
+    function clearList() {
+        setTasks([]);
+    }
 
     return (
         <View style={styles.container}>
             <StatusBar barStyle="dark-content" backgroundColor="#fff" />
 
             <View style={styles.header}>
-                <Text style={styles.title}>Minha Lista de Luiz</Text>
-                <Text style={styles.subtitle}>Organizador de Tarefas do LUIZ</Text>
+                <Text style={styles.title}>Lista de Compras do Mercado</Text>
+                <Text style={styles.subtitle}>Digite os itens que precisa comprar no Mercado</Text>
             </View>
-
 
             <View style={styles.inputContainer}>
                 <TextInput
                     style={styles.input}
-                    placeholder="Adicionar tarefa"
+                    placeholder="Adicionar item"
                     placeholderTextColor="#000"
                     value={taskText}
                     onChangeText={setTaskText}
@@ -144,6 +145,28 @@ export default function HomeScreen() {
                 </TouchableOpacity>
             </View>
 
+            <View style={styles.categorySelector}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                    {CATEGORIES.map((cat) => (
+                        <TouchableOpacity
+                            key={cat}
+                            style={[
+                                styles.categoryChip,
+                                selectedCategory === cat && styles.categoryChipSelected,
+                            ]}
+                            onPress={() => setSelectedCategory(cat)}
+                        >
+                            <Text style={[
+                                styles.categoryChipText,
+                                selectedCategory === cat && styles.categoryChipTextSelected,
+                            ]}>
+                                {cat}
+                            </Text>
+                        </TouchableOpacity>
+                    ))}
+                </ScrollView>
+            </View>
+
             <View style={styles.summaryContainer}>
                 <View style={styles.summaryCard}>
                     <Text style={styles.summaryLabel}>Total</Text>
@@ -151,11 +174,11 @@ export default function HomeScreen() {
                 </View>
                 <View style={styles.summaryCard}>
                     <Text style={styles.summaryLabel}>Pendentes</Text>
-                    <Text style={styles.summaryNumber}>{tasks.filter((task) => !task.done).length}</Text>
+                    <Text style={styles.summaryNumber}>{contagemPendentes}</Text>
                 </View>
                 <View style={styles.summaryCard}>
                     <Text style={styles.summaryLabel}>Feitas</Text>
-                    <Text style={styles.summaryNumber}>{tasks.filter((task) => task.done).length}</Text>
+                    <Text style={styles.summaryNumber}>{contagemCompleta}</Text>
                 </View>
             </View>
 
@@ -165,25 +188,23 @@ export default function HomeScreen() {
                 keyExtractor={(item) => item.id}
                 contentContainerStyle={styles.listContent}
                 style={styles.list}
-
-                //a ideia é ter um botao que vai levar para uma pagina separada que vai ter as tarefas na lixeira
                 ListHeaderComponent={
-                    <View>
-                        <View style={styles.listHeader}>
-                            <Text style={styles.listHeaderTitle}>Tarefas</Text>
-                        </View>
+                    <View style={styles.listHeader}>
+                        <Text style={styles.listHeaderTitle}>Tarefas</Text>
+                        {tasks.length > 0 && (
+                            <TouchableOpacity onPress={clearList}>
+                                <Text style={styles.clearButtonText}>Limpar lista</Text>
+                            </TouchableOpacity>
+                        )}
                     </View>
                 }
-
                 ListEmptyComponent={
                     <View style={styles.emptyState}>
                         <Text style={styles.emptyTitle}>Nenhuma tarefa encontrada!</Text>
-                        <Text style={styles.emptyText}>Adicione uma tarefa para começar</Text>
+                        <Text style={styles.emptyText}>Adicione uma tarefa para comecar</Text>
                     </View>
                 }
-
             />
         </View>
-
     );
 }
